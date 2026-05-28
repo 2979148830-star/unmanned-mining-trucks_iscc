@@ -96,6 +96,7 @@
 │   ├── components/          # 3D 场景组件
 │   ├── App.vue              # 主界面
 │   └── styles.css           # 全局样式
+├── scripts/                 # 一键启动/关闭脚本的 PowerShell helper
 ├── index.html
 ├── package.json
 ├── requirements.txt
@@ -118,6 +119,8 @@ Windows 用户可以直接双击：
 
 - 前端页面：http://127.0.0.1:5173/
 - 后端接口：http://127.0.0.1:8000/
+
+启动脚本会自动检查本地环境：如果没有 Python 虚拟环境会创建 `.venv`，如果后端依赖缺失会安装 `requirements.txt`，如果没有 `node_modules` 会执行 `npm install`。
 
 如果演示结束后端口仍被占用，直接双击：
 
