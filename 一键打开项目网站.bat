@@ -8,6 +8,7 @@ set "SITE_URL=http://127.0.0.1:5173/"
 
 echo Starting ISCC simulation website...
 echo Project: %PROJECT_DIR%
+echo To release ports later, run: 一键关闭项目网站.bat
 echo.
 
 start "ISCC Backend 8000" powershell -NoExit -ExecutionPolicy Bypass -Command "$project=$env:PROJECT_DIR; Set-Location -LiteralPath $project; if (-not (Test-Path '.\.venv\Scripts\python.exe')) { Write-Host 'Missing .venv\Scripts\python.exe. Please install backend dependencies first.' -ForegroundColor Red; Read-Host 'Press Enter to close'; exit 1 }; if (Test-NetConnection -ComputerName 127.0.0.1 -Port 8000 -InformationLevel Quiet) { Write-Host 'Backend already running on http://127.0.0.1:8000' -ForegroundColor Green; while ($true) { Start-Sleep -Seconds 3600 } } else { & '.\.venv\Scripts\python.exe' -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 }"

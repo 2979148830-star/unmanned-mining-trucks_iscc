@@ -1069,6 +1069,18 @@
         </section>
       </section>
     </main>
+
+    <a
+      class="contact-float"
+      :href="contactUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="联系作者，打开 B 站主页"
+      title="联系我：打开 B 站主页"
+    >
+      <img :src="qqAvatar" alt="蓝色小企鹅 QQ 头像" />
+      <span>联系我</span>
+    </a>
   </div>
 </template>
 
@@ -1079,6 +1091,7 @@ import { BarChart, LineChart, PieChart } from 'echarts/charts'
 import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import ThreeMineScene from './components/ThreeMineScene.vue'
+import qqAvatar from './assets/qq.jpg'
 import {
   createEvent,
   createTask,
@@ -1316,6 +1329,7 @@ onBeforeUnmount(() => {
 })
 
 const activeView = ref('dispatch')
+const contactUrl = 'https://space.bilibili.com/675307549?spm_id_from=333.1007.0.0'
 
 const topTabs = [
   { id: 'dispatch', label: '闭环调度中心' },
